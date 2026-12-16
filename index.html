@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robin M. A. Eshraghi | Robotics &amp; Perception Engineer</title>
+<meta name="description" content="Portfolio of Robin M. A. Eshraghi: robotics and perception engineer working on VLM-based navigation, 3D semantic mapping, sensor fusion, and robot learning.">
+<meta property="og:title" content="Robin M. A. Eshraghi | Robotics &amp; Perception Engineer">
+<meta property="og:description" content="VLM navigation, 3D semantic mapping, sensor fusion, and robot learning.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">Robin M. A. Eshraghi</a>
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#publications">Publications</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+
+<div class="hero">
+  <h1>Robin M. A. Eshraghi</h1>
+  <p class="role">Robotics &amp; Perception Engineer</p>
+  <p class="lead">I build perception, planning, and deep learning systems on real robots, including manipulators and quadrupeds. My focus is vision-based navigation, 3D semantic mapping, sensor fusion, and robot learning, from simulation to hardware.</p>
+  <div class="btns">
+    <a class="btn primary" href="assets/Robin_Eshraghi_CV.pdf">Download CV (PDF)</a>
+    <a class="btn" href="https://github.com/RobinEshraghi">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/mamir-eshraghi98/">LinkedIn</a>
+    <a class="btn" href="mailto:eshraghi.mamir@gmail.com">Email</a>
+  </div>
+</div>
+
+<section id="projects">
+  <h2>Selected Projects</h2>
+
+  <article class="project">
+    <div class="media">
+      <img src="assets/img/anchor.png" alt="ANCHOR zero-shot deployment on BEHAVIOR-1K and R2R-CE">
+      <div class="cap">Zero-shot deployment on BEHAVIOR-1K (top) and unseen Matterport3D homes in R2R-CE (bottom). Fig. 1 of the paper.</div>
+    </div>
+    <div>
+      <h3>ANCHOR: Verify-Before-Commit VLM Navigation</h3>
+      <div class="meta">Purdue ARIES, with Cisco &middot; <a href="https://arxiv.org/abs/2612.02981">arXiv:2612.02981</a></div>
+      <p><strong>Problem:</strong> VLM agents trust their own grounding and send irreversible motions straight to the robot, so they hit glass doors and enter wrong rooms.</p>
+      <p><strong>Approach:</strong> a runtime harness between a stateless VLM planner and the robot stack. The VLM acts only through typed primitives; visual gates screen groundings before motion, trajectory audits check the path afterward, and spatial memory updates only from verified outcomes.</p>
+      <ul>
+        <li>R2R-CE navigation success 48% &rarr; 63%, navigation error 5.65 m &rarr; 4.33 m, versus a matched-backbone tool-calling agent, with no in-domain training.</li>
+        <li>Benchmarked against 15 supervised and zero-shot methods; each module adds 24&ndash;35 SR points in ablations.</li>
+        <li>Also drives mobile manipulation: 67.3% mean q-score on five OmniGibson tasks, zero-shot.</li>
+      </ul>
+      <span class="tag">VLM</span><span class="tag">Navigation</span><span class="tag">Zero-shot</span><span class="tag">Habitat</span><span class="tag">OmniGibson</span>
+    </div>
+  </article>
+
+  <article class="project rev">
+    <div>
+      <h3>Spot Perception Stack: 3D Semantic Mapping</h3>
+      <div class="meta">Oregon State DRAIL &middot; <a href="https://github.com/RobinEshraghi/spot-perception-stack">GitHub</a></div>
+      <p><strong>Problem:</strong> a quadruped needs to know what, where, and how big objects are from multi-view RGB-D, in real time.</p>
+      <p><strong>Approach:</strong> Qwen2.5-VL (semantics), YOLO-World (2D boxes), and FastSAM (masks) detect objects; depth and odometry lift them to 3D. Per-view point clouds merge into one point cloud per object in a deduplicated object library and world map.</p>
+      <ul>
+        <li><strong>Real-time data flow:</strong> a ROS2 node streams RGB-D and odometry into an in-memory buffer (no disk I/O), with a separate processing thread and a locked, thread-safe map.</li>
+        <li><strong>Optimization:</strong> frames processed in batches, batched 3D extraction, deferred image resizing, periodic voxel downsampling to bound memory.</li>
+        <li><strong>Benchmarking:</strong> pytest-benchmark tests for depth-to-point-cloud projection, coverage checks, and SAM per image; models are swappable (Qwen2.5-VL-3B, InternVL3.5-1B).</li>
+      </ul>
+      <span class="tag">ROS2</span><span class="tag">Point clouds</span><span class="tag">VLM</span><span class="tag">Isaac Sim</span><span class="tag">Habitat</span>
+    </div>
+    <div class="media">
+      <img src="assets/img/spot-overview.png" alt="Semantic, spatial, and geometric knowledge per object">
+      <img src="assets/img/spot-merged-pcd.png" alt="Multi-view point clouds merged into one per object">
+      <div class="cap">Semantic, spatial, and geometric knowledge per object; multi-view point clouds merged into one per object.</div>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="media">
+      <img src="assets/img/apple-harvesting.png" alt="Simulated apple orchard with a UR5e harvesting arm on a mobile base, reaching an apple, and a gripper close-up">
+      <div class="cap">Simulated apple orchard: UR5e on a mobile base (left), arm reaching an apple (top right), and gripper close-up (bottom right).</div>
+    </div>
+    <div>
+      <h3>Flow-Matching Harvesting Policy with a Risk Filter</h3>
+      <div class="meta">Oregon State Agricultural Robotics Lab</div>
+      <p><strong>Problem:</strong> a harvesting arm must reach apples through branches without wood labels in the field.</p>
+      <p><strong>Approach:</strong> label-free goal selection from a learned point-cloud wood-probability model; a flow-matching motion policy trained on planner demos; a whole-body chance-constrained risk filter on the policy's samples.</p>
+      <ul>
+        <li>Full pipeline on unseen trees reaches planner level (35.3 vs. 35 of 43 apples) with about 85% fewer motion-collision episodes than the unfiltered policy.</li>
+        <li>Label-free goals match colour-label goals (38 vs. 39 of 73 apples).</li>
+        <li>Pre-registered ablations: geometry fed into the policy never helped; used in the filter it helped every time.</li>
+      </ul>
+      <span class="tag">Flow matching</span><span class="tag">UR5</span><span class="tag">Motion planning</span><span class="tag">Point clouds</span>
+    </div>
+  </article>
+
+  <h2 style="margin-top:10px">More Projects</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Perception-Aware Planner and RL for UR5 Harvesting</h3>
+      <div class="meta">Oregon State Agricultural Robotics Lab</div>
+      <p>Perception-aware RRT-Connect planner and an RGB-D PyBullet simulation for UR5 fruit harvesting, with multimodal expert datasets and PPO-LSTM policies trained with online behavioral cloning.</p>
+    </div>
+    <div class="card">
+      <h3>Weed Detection and Spray Simulator</h3>
+      <div class="meta">Oregon State Precision Agriculture Lab</div>
+      <p>Open UAV spray simulator on per-plant weed maps; benchmarked YOLOv8/11/26-seg and Mask R-CNN detectors. Herbicide savings fall from 94% to 58% as spray cells grow from 25 cm to 1 m.</p>
+    </div>
+    <div class="card">
+      <h3>COV-MobNets: Hybrid CNN-ViT</h3>
+      <div class="meta">IUST &times; Machine Vision Lab &middot; <a href="https://github.com/RobinEshraghi/COV-MobNets">GitHub</a> &middot; <a href="https://doi.org/10.1186/s12880-023-01039-w">Paper (BMC Medical Imaging, 2023)</a></div>
+      <p>Mobile-network ensemble with a hybrid CNN-ViT design for chest X-ray diagnosis, reaching 98.7% accuracy.</p>
+    </div>
+    <div class="card">
+      <h3>COVID-19 Omicron and Delta Variant Detection</h3>
+      <div class="meta">IUST &times; Machine Vision Lab &middot; <a href="https://doi.org/10.1155/2022/4838009">Paper (Comput. Math. Methods Med., 2022)</a></div>
+      <p>Two-phase CNN framework for detecting COVID-19 and distinguishing the Omicron and Delta variants from medical images.</p>
+    </div>
+    <div class="card">
+      <h3>Mobile App for B-ALL Cell Screening</h3>
+      <div class="meta">IUST &times; Biomedical Lab &middot; <a href="https://github.com/RobinEshraghi/Lightweight-Deep-CNN-Based-Mobile-App-in-the-Screening-of-ALL">GitHub</a> &middot; <a href="https://doi.org/10.1016/j.imu.2023.101244">Paper (Inform. Med. Unlocked, 2023)</a></div>
+      <p>Lightweight CNN blood-cell classifier (98.9%) quantized for a smartphone app, with 97.6% clinical accuracy. Published with 140+ citations. Built on the Blood Cells Cancer (ALL) dataset I released (2021, 6 citations).</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="timeline">
+    <div class="item"><div class="when">07/2026 &ndash; Present</div><div>
+      <h3>Robotics Research Engineer (GRA)</h3><div class="org">Advanced Robotics and Intelligent Embedded Systems (ARIES), Purdue University &middot; West Lafayette, IN</div>
+      <ul><li>Co-developed ANCHOR, a zero-shot verify-before-commit harness for VLM-based robot navigation, with Cisco.</li>
+      <li>Built visual gating, trajectory audits, and spatial memory that catch glass hits, doorway overshoots, and wrong-room entries.</li>
+      <li>Raised R2R-CE success from 48% to 63% and cut navigation error from 5.65 m to 4.33 m, with no in-domain training.</li></ul></div></div>
+    <div class="item"><div class="when">09/2025 &ndash; 06/2026</div><div>
+      <h3>Robotics Perception Engineer (GRA)</h3><div class="org">Dynamic Robotics and AI Lab (DRAIL), Oregon State University &middot; Corvallis, OR</div>
+      <ul><li>Built real-time VLM perception and language-based task grounding for quadruped navigation.</li>
+      <li>Developed multi-view 3D semantic mapping with RGB-D point clouds and multi-sensor fusion.</li>
+      <li>Integrated ROS2 with Isaac Sim and Habitat; benchmarked inference latency and accuracy.</li></ul></div></div>
+    <div class="item"><div class="when">04/2025 &ndash; 08/2025</div><div>
+      <h3>Robotics Software Engineer Intern</h3><div class="org">Agricultural Robotics Lab, Oregon State University &middot; Corvallis, OR</div>
+      <ul><li>Flow-matching approach policy and label-free wood-probability model for apple harvesting.</li>
+      <li>Perception-aware RRT-Connect planner and RGB-D PyBullet simulation for UR5; PPO-LSTM policies with online behavioral cloning.</li></ul></div></div>
+    <div class="item"><div class="when">09/2024 &ndash; 03/2025</div><div>
+      <h3>Computer Vision Engineer (GRA)</h3><div class="org">Precision Agriculture Lab, Oregon State University &middot; Corvallis, OR</div>
+      <ul><li>YOLO and Mask R-CNN weed detection benchmarks and an open UAV spray simulator.</li></ul></div></div>
+    <div class="item"><div class="when">09/2022 &ndash; 03/2023</div><div>
+      <h3>Computer Vision Research Engineer (RA)</h3><div class="org">Machine Vision Lab, Iran University of Science and Technology &middot; Tehran, IR</div>
+      <ul><li>Hybrid CNN-ViT network (98.7% accuracy), published in peer-reviewed journals.</li></ul></div></div>
+    <div class="item"><div class="when">09/2021 &ndash; 08/2022</div><div>
+      <h3>Computer Vision Engineer (RA)</h3><div class="org">Biomedical Lab, Shahid Beheshti University of Medical Sciences &middot; Tehran, IR</div>
+      <ul><li>CNN blood-cell classifier (98.9%) and a mobile diagnostic app (97.6% clinical accuracy); 140+ citations; released the Blood Cells Cancer (ALL) dataset.</li></ul></div></div>
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <ol class="pubs">
+    <li>A. Tharmasanthiran, <strong>R. M. A. Eshraghi</strong>, J. Srinivasa, A. Jajoo, U. Kaur. <em>ANCHOR: An Executive Runtime Harness for Zero-Shot Vision-Language Navigation and Mobile Manipulation.</em> arXiv preprint, 2026. <a href="https://arxiv.org/abs/2612.02981">arXiv:2612.02981</a></li>
+    <li><strong>M. A. Eshraghi</strong>, A. Ayatollahi, S. Baradaran Shokouhi. <em>COV-MobNets: a mobile networks ensemble model for diagnosis of COVID-19 based on chest X-ray images.</em> BMC Medical Imaging, 2023. <a href="https://doi.org/10.1186/s12880-023-01039-w">doi:10.1186/s12880-023-01039-w</a></li>
+    <li>A. Hosseini, <strong>M. A. Eshraghi</strong>, et al. <em>A mobile application based on efficient lightweight CNN model for classification of B-ALL cancer from non-cancerous cells: A design and implementation study.</em> Informatics in Medicine Unlocked, 2023. <a href="https://doi.org/10.1016/j.imu.2023.101244">doi:10.1016/j.imu.2023.101244</a></li>
+    <li>M. Ghaderzadeh, <strong>M. A. Eshraghi</strong>, et al. <em>Efficient Framework for Detection of COVID-19 Omicron and Delta Variants Based on Two Intelligent Phases of CNN Models.</em> Computational and Mathematical Methods in Medicine, 2022. <a href="https://doi.org/10.1155/2022/4838009">doi:10.1155/2022/4838009</a></li>
+  </ol>
+</section>
+
+<section id="skills" class="skills">
+  <h2>Skills</h2>
+  <dl>
+    <dt>Languages</dt><dd>Python, C/C++, Kotlin/Java</dd>
+    <dt>AI coding agents</dt><dd>Claude Code, OpenAI Codex, agentic workflows, MCP</dd>
+    <dt>Robot learning &amp; AI</dt><dd>Vision-Language Models, zero-shot navigation, foundation models (SAM3), flow matching, imitation learning, reinforcement learning (PPO)</dd>
+    <dt>Perception</dt><dd>3D semantic mapping, RGB-D and point-cloud processing, multi-sensor fusion, detection and segmentation (YOLO, Mask R-CNN), motion planning (RRT-Connect)</dd>
+    <dt>Sensors</dt><dd>LiDAR, stereo and RGB-D cameras, mmWave radar, IMU</dd>
+    <dt>Frameworks &amp; tools</dt><dd>PyTorch, TensorFlow, JAX, OpenCV, Open3D, HuggingFace, Linux, ROS2, Docker, Git, AWS, NVIDIA Isaac Sim, Habitat, PyBullet</dd>
+    <dt>Robots &amp; hardware</dt><dd>Boston Dynamics Spot, Unitree Go2, UR5 arm, NVIDIA Jetson, Raspberry Pi</dd>
+  </dl>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <ul style="padding-left:18px;margin:0">
+    <li><strong>Ph.D., Agricultural Engineering</strong>, Purdue University, IN, USA</li>
+    <li><strong>M.Eng., Artificial Intelligence</strong>, Oregon State University, OR, USA<br><span class="meta">Courses: Deep Learning, Computer Vision, NLP, AI Agents &amp; Decision Making, Algorithms &amp; Data Structures, Kinematics &amp; Control</span></li>
+    <li><strong>M.Sc., Digital Electronic Systems</strong>, University of Science and Technology, Tehran, IR<br><span class="meta">Courses: Intelligent Systems Design, Machine Vision, Digital Signal Processing</span></li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>West Lafayette, IN &middot; <a href="mailto:eshraghi.mamir@gmail.com">eshraghi.mamir@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/mamir-eshraghi98/">LinkedIn</a> &middot; <a href="https://github.com/RobinEshraghi">GitHub</a></p>
+</section>
+
+</div>
+</main>
+
+<footer><div class="wrap">&copy; <span id="y">2026</span> Robin M. A. Eshraghi</div></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
