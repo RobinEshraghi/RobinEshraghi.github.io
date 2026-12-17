@@ -10,12 +10,10 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 .brand{font-weight:700;color:var(--navy)}
 nav a{margin-left:18px;color:var(--ink);font-size:.93rem}
 .hero{padding:56px 0 40px}
-.hero-top{display:flex;align-items:center;gap:36px}
-.avatar{width:200px;height:200px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 0 0 2px var(--line),0 6px 18px rgba(31,42,68,.15)}
-.logos{display:flex;align-items:center;justify-content:center;gap:56px;flex-wrap:wrap;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
-.logos img{width:auto;opacity:.92}
-.logo-purdue{height:34px}.logo-osu{height:42px}.logo-iust{height:64px}
-@media(max-width:700px){.hero-top{flex-direction:column;text-align:center;align-items:center}.hero .btns{justify-content:center}.logos{gap:30px}}
+.hero-top{display:flex;align-items:center;gap:40px}
+.badge{width:320px;height:auto;flex:none}
+.hero-text{min-width:0}
+@media(max-width:760px){.hero-top{flex-direction:column;text-align:center;align-items:center;gap:22px}.badge{width:250px}.hero .btns{justify-content:center}}
 .hero h1{font-size:2.6rem;line-height:1.15;margin:0 0 6px;color:var(--navy)}
 .hero .role{font-size:1.25rem;color:var(--muted);margin:0 0 18px}
 .hero p.lead{max-width:680px;font-size:1.08rem}
